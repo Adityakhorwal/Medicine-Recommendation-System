@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Health Care Center</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+        min-height: 100vh;
+        color: white;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .navbar {
+        background: #0f172a !important;
+        padding: 15px 0;
+      }
+
+      .myimg {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        border: 2px solid white;
+      }
+
+      .form-container {
+        background: rgba(0,0,0,0.35);
+        padding: 40px;
+        border-radius: 18px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+      }
+
+      .form-control {
+        height: 55px;
+        border-radius: 10px;
+        border: none;
+        padding-left: 15px;
+      }
+
+      .form-control:focus {
+        box-shadow: 0 0 10px #38bdf8;
+      }
+
+      .main-btn {
+        background: #38bdf8;
+        border: none;
+        padding: 14px;
+        border-radius: 12px;
+        width: 100%;
+        color: black;
+        font-weight: 600;
+        font-size: 18px;
+        transition: 0.3s;
+      }
+
+      .main-btn:hover {
+        background: #0ea5e9;
+        transform: scale(1.03);
+      }
+
+      .result-buttons button {
+        padding: 10px 15px;
+        margin: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 8px;
+        border: none;
+        transition: 0.3s;
+      }
+
+      .result-buttons button:hover {
+        transform: scale(1.05);
+      }
+
+      .modal-header {
+        background: #0f172a;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid">
+        
+        <img class="myimg" src="{{url_for('static',filename='img.png')}}" alt="">
+
+        <a class="navbar-brand ms-3 fs-4 fw-bold" href="#">Health Center</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto fs-5">
+            <li class="nav-item"><a class="nav-link" href="/home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="/developer">Developer</a></li>
+            <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Title -->
+    <h1 class="text-center mt-4 fw-bold">AI Health Diagnosis System</h1>
+    <p class="text-center text-info fs-5">Enter symptoms & get instant predictions</p>
+
+    <!-- Input Section -->
+    <div class="container mt-4 col-md-6">
+      <div class="form-container">
+
+        <form action="/predict" method="post">
+          <label class="fs-5 mb-2">Enter Symptoms</label>
+          <input type="text" class="form-control" name="symptoms" placeholder="Example: fever, headache, vomiting">
+
+          <button class="main-btn mt-3">Get Recommendation</button>
+        </form>
+
+      </div>
+    </div>
+
+    {% if predicted_disease %}
+    <h2 class="text-center mt-5 fw-bold">AI Analysis Results</h2>
+
+    <div class="container text-center mt-3">
+      <div class="result-buttons">
+
+        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#diseaseModal" style="background:#38bdf8;">Disease</button>
+        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#descriptionModal" style="background:#fda4af;">Description</button>
+        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#precautionModal" style="background:#fde047;">Precaution</button>
+        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#medicationsModal" style="background:#86efac;">Medications</button>
+        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#workoutsModal" style="background:#a5b4fc;">Workout</button>
+        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#dietsModal" style="background:#fbbf24;">Diets</button>
+
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Modals -->
+    <div class="modal fade" id="diseaseModal">
+      <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5>Predicted Disease</h5></div>
+        <div class="modal-body"><p>{{ predicted_disease }}</p></div>
+      </div></div>
+    </div>
+
+    <div class="modal fade" id="descriptionModal">
+      <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5>Description</h5></div>
+        <div class="modal-body"><p>{{ dis_des }}</p></div>
+      </div></div>
+    </div>
+
+    <div class="modal fade" id="precautionModal">
+      <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5>Precautions</h5></div>
+        <div class="modal-body">
+          <ul>{% for i in dis_pre %}<li>{{ i }}</li>{% endfor %}</ul>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="modal fade" id="medicationsModal">
+      <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5>Medications</h5></div>
+        <div class="modal-body">
+          <ul>{% for i in dis_med %}<li>{{ i }}</li>{% endfor %}</ul>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="modal fade" id="workoutsModal">
+      <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5>Workouts</h5></div>
+        <div class="modal-body">
+          <ul>{% for i in dis_warkout %}<li>{{ i }}</li>{% endfor %}</ul>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="modal fade" id="dietsModal">
+      <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5>Diets</h5></div>
+        <div class="modal-body">
+          <ul>{% for i in dis_die %}<li>{{ i }}</li>{% endfor %}</ul>
+        </div>
+      </div></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  </body>
+</html>

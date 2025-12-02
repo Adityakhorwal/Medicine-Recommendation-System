@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blog – Health Care System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      body {
+        background: #f5f5f5;
+      }
+      .blog-box {
+        background: black;
+        color: white;
+        border-radius: 15px;
+        padding: 40px;
+        margin-top: 40px;
+      }
+      .blog-title {
+        color: #F8576F;
+        font-weight: bold;
+      }
+      .sub-heading {
+        color: #F371F9;
+        font-weight: 600;
+        font-size: 20px;
+      }
+      .divider {
+        border-top: 2px solid #333;
+        margin: 25px 0;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <h1 class="text-center mt-4 mb-4">Project Blog & Documentation</h1>
+
+    <div class="container">
+      <div class="blog-box shadow">
+
+        <!-- Title -->
+        <h2 class="blog-title text-center mb-4">AI-Powered Health Care Prediction System</h2>
+
+        <!-- Intro -->
+        <p style="font-size:17px; line-height:1.7;">
+          Welcome to the official blog and documentation page of my final-year project,  
+          <strong>Health Care Prediction System</strong>.  
+          This page explains the complete functioning, development workflow,  
+          machine learning model, dataset, and features integrated into the application.
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- Section 1 -->
+        <h3 class="sub-heading">1. Project Motivation</h3>
+        <p>
+          A large number of people search symptoms online but struggle to find  
+          accurate descriptions, precautions, and guidance.  
+          This system bridges that gap by using AI to estimate possible diseases  
+          and provide valuable suggestions instantly.
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- Section 2 -->
+        <h3 class="sub-heading">2. How The System Works</h3>
+        <p>
+          The system takes user symptoms as input, processes them using a  
+          machine learning model trained on medical data, and returns:
+        </p>
+        <ul>
+          <li>Disease prediction</li>
+          <li>Description of the disease</li>
+          <li>Precautions</li>
+          <li>Medications</li>
+          <li>Workouts and physical activities</li>
+          <li>Recommended diet plan</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <!-- Section 3 -->
+        <h3 class="sub-heading">3. Dataset Used</h3>
+        <p>
+          Multiple CSV datasets were used for different purposes:
+        </p>
+        <ul>
+          <li><strong>symptoms_df.csv</strong> – symptoms mapped to diseases</li>
+          <li><strong>description.csv</strong> – disease descriptions</li>
+          <li><strong>precautions_df.csv</strong> – list of precautions</li>
+          <li><strong>medications.csv</strong> – common medicines</li>
+          <li><strong>workout_df.csv</strong> – suggested exercises</li>
+          <li><strong>diets.csv</strong> – suggested diet plans</li>
+        </ul>
+        <p>
+          All datasets were cleaned, encoded, and processed using  
+          <strong>Pandas</strong> before model training.
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- Section 4 -->
+        <h3 class="sub-heading">4. Machine Learning Model</h3>
+        <p>
+          The ML model was developed using <strong>sklearn</strong> library.  
+          The best-performing algorithm for this project was:
+        </p>
+        <ul>
+          <li><strong>Support Vector Machine (SVM)</strong></li>
+        </ul>
+        <p>
+          SVM provided the highest accuracy and worked efficiently with  
+          multi-label symptom classification.
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- Section 5 -->
+        <h3 class="sub-heading">5. System Architecture</h3>
+        <pre style="color:#F5F5F5; background:#111; padding:15px; border-radius:10px;">
+User Symptoms Input
+        ↓
+Data Cleaning & Preprocessing
+        ↓
+ML Model (SVM) → Predict Disease
+        ↓
+Fetch Disease Details (description, precautions, diet, workout)
+        ↓
+Return Results to User
+        </pre>
+
+        <div class="divider"></div>
+
+        <!-- Section 6 -->
+        <h3 class="sub-heading">6. Features of The System</h3>
+        <ul>
+          <li>Instant AI-based health prediction</li>
+          <li>Clean and easy-to-use UI</li>
+          <li>Multiple additional resources for user guidance</li>
+          <li>Fully responsive frontend</li>
+          <li>Fast backend powered by Flask</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <!-- Section 7 -->
+        <h3 class="sub-heading">7. Future Improvements</h3>
+        <ul>
+          <li>Adding real-time doctor consultation</li>
+          <li>Integrating chatbot for live medical help</li>
+          <li>Building a mobile app version</li>
+          <li>Using deep learning for more accurate predictions</li>
+          <li>Voice-based symptom detection</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <!-- Final Closing -->
+        <h3 class="sub-heading">Final Thoughts</h3>
+        <p>
+          This project is designed to empower users with instant health information  
+          and to demonstrate the real-world application of machine learning  
+          in the medical field.  
+          It is not intended to replace doctors, but to assist users  
+          in understanding their symptoms better.
+        </p>
+
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
